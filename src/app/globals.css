@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+:root {
+  --noir-void: #08090C;
+  --noir-slate: #12141B;
+  --noir-elevated: #171A23;
+  --noir-gold: #FFD400;
+  --noir-steel: #2B4C7E;
+  --noir-crimson: #D92638;
+  --noir-bone: #F2EFE9;
+  --noir-muted: #98A0B0;
+  --noir-hairline: rgba(242, 239, 233, 0.09);
+  --noir-hairline-strong: rgba(242, 239, 233, 0.16);
+}
+
+@theme inline {
+  --color-noir-void: var(--noir-void);
+  --color-noir-slate: var(--noir-slate);
+  --color-noir-elevated: var(--noir-elevated);
+  --color-noir-gold: var(--noir-gold);
+  --color-noir-steel: var(--noir-steel);
+  --color-noir-crimson: var(--noir-crimson);
+  --color-noir-bone: var(--noir-bone);
+  --color-noir-muted: var(--noir-muted);
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-oswald), Impact, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  background-color: var(--noir-void);
+  color: var(--noir-bone);
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  color-scheme: dark;
+  overflow-x: hidden;
+}
+
+/* Tactile dark paper & subtle film ink surface */
+.noir-surface {
+  background: linear-gradient(180deg, #141720 0%, #12141B 100%);
+  border: 1px solid var(--noir-hairline);
+  box-shadow: inset 0 1px 0 rgba(242, 239, 233, 0.04), 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+.noir-surface-subtle {
+  background: rgba(18, 20, 27, 0.72);
+  border: 1px solid var(--noir-hairline);
+}
+
+/* Subtle analog cinema grain overlay (non-interactive) */
+.noir-grain-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Custom noir scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #08090C;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #232836;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2B4C7E;
+}
+
+/* Safe area padding helpers for iPhone / Android PWA */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+}
+
+/* Range inputs tailored to Noir Gold */
+input[type="range"].noir-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: #1C202C;
+  height: 5px;
+  border-radius: 999px;
+  outline: none;
+}
+
+input[type="range"].noir-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 999px;
+  background: #FFD400;
+  border: 2px solid #08090C;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+input[type="range"].noir-range::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].noir-range::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border-radius: 999px;
+  background: #FFD400;
+  border: 2px solid #08090C;
+  cursor: pointer;
+}

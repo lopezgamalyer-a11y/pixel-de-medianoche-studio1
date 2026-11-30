@@ -1,0 +1,26 @@
+{
+  "name": "Pixel de Medianoche Studio",
+  "short_name": "Pixel Noir",
+  "description": "Estudio PWA local-first de producción vertical 9:16 estilo novela gráfica noir de los 90.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#08090C",
+  "theme_color": "#08090C",
+  "lang": "es-419",
+  "categories": ["entertainment", "photo", "video", "productivity"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
